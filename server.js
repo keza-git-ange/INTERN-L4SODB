@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express')
 const bodyP = require('body-parser')
 const app = express()
@@ -10,7 +11,7 @@ app.get('/', (req, res) => {
 res.send("Working...")
 })
 
-mongoose.connect("mongodb+srv://Amanda:AArJwY1XnIXqiPZ0@nodedb.35vwq1c.mongodb.net/?appName=NodeDB").then(() => {
+mongoose.connect(process.env.MONGO_URI).then(() => {
     console.log("Connected to the DB")
     app.listen(3000,() => {
     console.log("Running on port 3000")
